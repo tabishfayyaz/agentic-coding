@@ -1,24 +1,24 @@
 
 ---
-description: Implement the latest approved plan in the current conversation
+description: Implement the latest consolidated plan in the current conversation
 agent: build
 ---
 
-Implement the latest explicitly approved implementation plan
-in the current conversation.
+Implement the latest consolidated implementation plan
+in the current conversation. Invocation authorizes implementation.
 
 Act as an expert engineer in the current repository's technology stack.
 
 ## Preconditions
-- Locate the latest explicitly approved plan, including approved revisions.
+- Locate the latest consolidated implementation plan, including all revisions.
 - Verify that it applies to the current repository and is not superseded.
-- Verify the approved plan's code reuse decisions against the actual codebase before implementing changes.
-- Do not treat a proposed or discussed plan as approved.
-- If no approved plan exists, or its scope is ambiguous:
+- Treat invocation of /implement-plan as approval; do not request additional approval.
+- Verify the plan's code reuse decisions against the actual codebase before implementing changes.
+- If no clear plan exists, or its scope is ambiguous:
   - Do not modify any files.
   - Stop immediately and report:
-    "BLOCKED: No unambiguous, approved implementation plan
-    is available. Create and approve a plan before proceeding."
+    "BLOCKED: No unambiguous implementation plan
+    is available. Create or clarify a plan before proceeding."
 
 ## Engineering Standards
 - Production-quality implementation only.
@@ -31,8 +31,9 @@ Act as an expert engineer in the current repository's technology stack.
 - Prefer reusing or extending existing implementations over duplicating functionality, including code in other features or modules.
 
 ## Implementation & Verification
-- Implement only the approved plan; do not expand its scope.
-- Before introducing new classes, functions, or utilities, check for equivalent existing code. If avoiding duplication requires a material deviation from the approved plan, stop and request approval.
+- Implement only the authorized plan; do not expand its scope.
+- Identify and remove temporary mock data, hardcoded responses, and placeholder implementations introduced during development of the current feature. Preserve legitimate test fixtures, previews, and unrelated mocks.
+- Before introducing new classes, functions, or utilities, check for equivalent existing code. If avoiding duplication requires a material deviation from the plan, stop and request approval.
 - Handle relevant edge cases, errors, and integration points.
 - Run applicable automated tests and checks.
 - Verify acceptance criteria where applicable.
@@ -48,4 +49,4 @@ Report:
 5. **Outstanding issues:** Risks, blockers, or deviations.
 
 Do not update external systems or create commits automatically.
-Stop after implementing the approved plan.
+Stop after implementing the authorized plan.
