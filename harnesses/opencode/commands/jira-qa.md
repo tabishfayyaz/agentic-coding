@@ -2,6 +2,8 @@
 ---
 description: QA a Jira ticket against its expectations and testing notes
 agent: build
+# Purpose: Test Jira expectations and testing notes on device or emulator.
+# Usage: /jira-qa PROJ-123
 ---
 
 Read Jira ticket $ARGUMENTS using the connected Jira MCP.
