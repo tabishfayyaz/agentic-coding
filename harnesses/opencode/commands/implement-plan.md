@@ -2,6 +2,8 @@
 ---
 description: Implement the latest consolidated plan in the current conversation
 agent: build
+# Purpose: Implement the latest consolidated plan after reviewing it.
+# Usage: /implement-plan
 ---
 
 Implement the latest consolidated implementation plan
