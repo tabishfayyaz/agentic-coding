@@ -1,6 +1,8 @@
 ---
 description: Investigate an engineering question or behavior described in clipboard text
 agent: plan
+# Purpose: Investigate copied engineering text against the current codebase.
+# Usage: Copy text to clipboard, then run /investigate-clipboard
 ---
 
 Investigate the engineering question in the macOS clipboard against the current repository. Act as an expert engineer in the repository's technology stack.
