@@ -2,6 +2,8 @@
 ---
 description: Explain code changes through a guided implementation walkthrough
 agent: plan
+# Purpose: Explain implementation and data flow in code changes.
+# Usage: /walkthrough-changes [commit-id] (omit for uncommitted changes)
 ---
 
 Act as a senior engineer explaining an implementation to another developer.
