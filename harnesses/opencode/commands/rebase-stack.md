@@ -1,6 +1,8 @@
 ---
 description: Safely rebase a stacked feature branch and resolve conflicts
 agent: build
+# Purpose: Rebase the current branch through its parent stack safely.
+# Usage: /rebase-stack (approve sequence; push branches manually)
 ---
 
 Act as an expert Git engineer. Update the current branch through its parent
