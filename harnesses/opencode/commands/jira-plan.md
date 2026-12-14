@@ -2,6 +2,8 @@
 ---
 description: Plan production-quality implementation of a Jira ticket
 agent: plan
+# Purpose: Investigate a Jira ticket and produce an implementation plan.
+# Usage: /jira-plan PROJ-123
 ---
 
 Read Jira ticket $ARGUMENTS using the connected Jira MCP.
