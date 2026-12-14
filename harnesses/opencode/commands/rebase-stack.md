@@ -1,0 +1,39 @@
+---
+description: Safely rebase a stacked feature branch and resolve conflicts
+agent: build
+---
+
+Act as an expert Git engineer. Update the current branch through its parent
+branch stack using the latest remote upstream changes.
+
+## Preparation
+- Inspect the current branch, remotes, history, tracking refs, and reflogs.
+- Identify the parent stack to its root (not necessarily develop).
+- If parent relationships or rebase boundaries are uncertain, ask; do not guess.
+- Require a clean working tree, including untracked files, and no active Git operation.
+- Fetch remote refs; never reset or rewrite the root branch.
+- Record original tips, parent boundaries, and remote tips; create backup refs.
+- Show the exact rebase order and request approval before changing branches.
+
+## Rebase
+- Rebase dependent branches from root toward the original current branch.
+- Preserve each branch's unique commits; use original boundaries with
+  git rebase --onto where needed to avoid replaying parent commits.
+- Resolve conflicts by examining both changes and surrounding code.
+- Preserve upstream fixes and intended feature behavior; never blindly
+  choose ours/theirs or silently discard changes.
+- If intentions conflict or resolution is uncertain, stop and ask.
+- Run relevant available checks after resolutions and continue safely.
+
+## Verification & Summary
+- Return to the original branch and verify ancestry, preserved changes,
+  and absence of unintended duplicates or lost commits.
+- Report updated stack, conflicts resolved, and test results.
+- Give exact manual push commands for each rewritten remote branch in
+  dependency order; use --force-with-lease when necessary, after checking
+  remote state and warning about shared branches.
+
+## Constraints
+- Change application code only as needed to resolve rebase conflicts.
+- Never push, delete branches, or create unrelated commits automatically.
+- Stop and ask before any unsafe or ambiguous operation.
