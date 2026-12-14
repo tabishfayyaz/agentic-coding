@@ -2,6 +2,8 @@
 ---
 description: Preview proposed code changes from the current implementation plan
 agent: plan
+# Purpose: Preview code changes proposed by the current plan.
+# Usage: /preview-changes
 ---
 
 Preview the exact proposed code changes for the latest
