@@ -13,12 +13,15 @@ branch stack using the latest remote upstream changes.
 - Identify the parent stack to its root (not necessarily develop).
 - If parent relationships or rebase boundaries are uncertain, ask; do not guess.
 - Require a clean working tree, including untracked files, and no active Git operation.
-- Fetch remote refs; never reset or rewrite the root branch.
+- Fetch the latest remote refs and verify the root's remote-tracking ref.
+- Never reset or rewrite the local root branch.
 - Record original tips, parent boundaries, and remote tips; create backup refs.
 - Show the exact rebase order and request approval before changing branches.
 
 ## Rebase
-- Rebase dependent branches from root toward the original current branch.
+- Rebase the first dependent branch onto the freshly fetched remote root
+  (e.g., origin/develop), never a stale local root branch.
+- Rebase remaining branches in order toward the original current branch.
 - Preserve each branch's unique commits; use original boundaries with
   git rebase --onto where needed to avoid replaying parent commits.
 - Resolve conflicts by examining both changes and surrounding code.
