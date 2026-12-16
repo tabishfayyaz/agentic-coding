@@ -36,5 +36,6 @@ onto the latest fetched remote root branch.
 
 ## Constraints
 - Modify application code only to resolve conflicts.
-- Never push, delete branches, or create unrelated commits automatically.
+- Never checkout, reset, rebase, commit to, or push root branches; only fetch
+  their remote-tracking refs. Never delete branches or create unrelated commits.
 - Stop and ask before unsafe or ambiguous operations.
