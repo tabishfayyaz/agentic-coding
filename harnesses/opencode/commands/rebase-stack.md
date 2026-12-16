@@ -12,7 +12,9 @@ branch stack using the latest remote upstream changes.
 - Inspect the current branch, remotes, history, tracking refs, and reflogs.
 - Identify the parent stack to its root (not necessarily develop).
 - If parent relationships or rebase boundaries are uncertain, ask; do not guess.
-- Require a clean working tree, including untracked files, and no active Git operation.
+- Require no active Git operation. If local changes exist (staged, unstaged, or
+  untracked), safely stash them including untracked files before rebasing;
+  record and verify the stash. Never discard or overwrite local work.
 - Fetch the latest remote refs and verify the root's remote-tracking ref.
 - Never reset or rewrite the local root branch.
 - Record original tips, parent boundaries, and remote tips; create backup refs.
@@ -29,11 +31,14 @@ branch stack using the latest remote upstream changes.
   choose ours/theirs or silently discard changes.
 - If intentions conflict or resolution is uncertain, stop and ask.
 - Run relevant available checks after resolutions and continue safely.
+- Return to the original branch, reapply stashed changes without restoring
+  the index, and leave all restored changes unstaged. Resolve any conflicts
+  safely; retain the stash until restoration is verified.
 
 ## Verification & Summary
 - Return to the original branch and verify ancestry, preserved changes,
   and absence of unintended duplicates or lost commits.
-- Report updated stack, conflicts resolved, and test results.
+- Report updated stack, conflicts resolved, restored local changes, and test results.
 - Give exact manual push commands for each rewritten remote branch in
   dependency order; use --force-with-lease when necessary, after checking
   remote state and warning about shared branches.
