@@ -32,8 +32,10 @@ branch stack using the latest remote upstream changes.
 - If intentions conflict or resolution is uncertain, stop and ask.
 - Run relevant available checks after resolutions and continue safely.
 - Return to the original branch, reapply stashed changes without restoring
-  the index, and leave all restored changes unstaged. Resolve any conflicts
-  safely; retain the stash until restoration is verified.
+  the index, and leave all restored changes unstaged. Resolve restoration
+  conflicts while preserving both upstream and local intent; stop and ask
+  if intentions conflict or resolution is uncertain. Retain the stash
+  until restoration is verified.
 
 ## Verification & Summary
 - Return to the original branch and verify ancestry, preserved changes,
@@ -44,6 +46,6 @@ branch stack using the latest remote upstream changes.
   remote state and warning about shared branches.
 
 ## Constraints
-- Change application code only as needed to resolve rebase conflicts.
+- Change application code only as needed to resolve rebase or stash-restoration conflicts.
 - Never push, delete branches, or create unrelated commits automatically.
 - Stop and ask before any unsafe or ambiguous operation.
