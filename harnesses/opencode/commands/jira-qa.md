@@ -16,6 +16,14 @@ Test only the behavior specified in the ticket. Do not modify code.
 - Read linked specifications only when necessary to clarify expected behavior.
 - Do not invent requirements or expand testing scope.
 
+## Branch Freshness
+- Before QA, fetch the latest remote refs and compare the current branch
+  with its upstream tracking branch.
+- If behind, fast-forward only when safe; if diverged, untracked, or local
+  changes prevent updating, stop and ask. Never discard or overwrite work.
+- If no upstream is configured or freshness cannot be verified, report it
+  and ask before testing. Do not test a known stale branch.
+
 ## QA & Verification
 - Derive test scenarios directly from the ticket requirements.
 - Prefer a connected Android device; otherwise use an available emulator.
