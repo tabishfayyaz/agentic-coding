@@ -1,41 +1,44 @@
 ---
-description: Safely rebase a stacked feature branch and resolve conflicts
+description: Update local root branches and safely rebase a stacked feature branch
 agent: build
-# Purpose: Update stacked branches from the latest remote root, preserving local work.
-# Usage: /rebase-stack (approve sequence; push branches manually)
+# Purpose: Sync local roots and rebase stacked features onto latest upstream code.
+# Usage: /rebase-stack (approve sequence; push feature branches manually)
 ---
 
-Act as an expert Git engineer. Rebase the current branch and its parent stack
-onto the latest fetched remote root branch.
+Act as an expert Git engineer. Update local root branches from their remotes,
+then rebase the current feature branch through its parent stack.
 
 ## Preparation
-- Inspect history, remotes, tracking refs, and reflogs to identify the full stack.
-  If parent relationships or commit boundaries are uncertain, stop and ask.
-- Require no active Git operation. Fetch latest remote refs; never rewrite the root.
-- Record original branch tips and boundaries; create backup refs.
-- Show the proposed rebase sequence and request approval before changing branches.
-- Safely stash staged, unstaged, and untracked work; verify the stash.
+- Inspect branch ancestry, remotes, tracking refs, and worktrees. Ask if
+  parent relationships or commit boundaries are uncertain.
+- Require no active Git operation. Fetch latest remote refs.
+- Record original tips and boundaries; create backup refs.
+- Show the update/rebase sequence and request approval.
+- Safely stash staged, unstaged, and untracked changes; verify the stash.
 
-## Rebase & Restore
-- Rebase in dependency order, starting from the fetched remote root
-  (e.g., origin/develop), never a stale local branch.
-- Preserve each branch's unique commits using original boundaries and
-  git rebase --onto where needed.
-- Resolve conflicts by integrating upstream and feature intent, never blindly
-  choosing ours/theirs. If intent conflicts or resolution is uncertain, ask.
+## Update & Rebase
+- Fast-forward local root branches to their fetched remote tips only.
+  Never reset, rebase, or push roots; if diverged or unsafe to update
+  (including another worktree), stop and ask.
+- Incorporate remote-only commits on feature branches without losing local
+  commits; resolve divergence before rebasing, never silently discard work.
+- Rebase dependent feature branches in order onto their updated parents,
+  preserving unique commits with original boundaries and git rebase --onto
+  when necessary.
+- Resolve conflicts preserving upstream and feature intent; never blindly
+  choose ours/theirs. Stop and ask if intent conflicts or resolution is uncertain.
 - Run relevant checks; return to the original branch.
-- Reapply stashed work without restoring the index; leave changes unstaged.
-  Resolve restoration conflicts using the same rules. Keep the stash until
-  restoration is verified.
+- Restore stashed changes without restoring the index, leaving them unstaged.
+  Resolve restoration conflicts with the same safeguards; retain the stash
+  until verified.
 
 ## Verify & Report
-- Verify ancestry, preserved commits and local changes, and relevant test results.
-- Summarize rebases, conflict resolutions, and remaining risks.
-- Provide exact manual push commands in dependency order, using
-  --force-with-lease when needed; check remote state and flag shared branches.
+- Verify updated roots, ancestry, preserved commits/local work, and test results.
+- Summarize updates, conflicts, and remaining risks.
+- Provide exact manual feature-branch push commands in dependency order,
+  using --force-with-lease where needed after checking remote state.
 
 ## Constraints
 - Modify application code only to resolve conflicts.
-- Never checkout, reset, rebase, commit to, or push root branches; only fetch
-  their remote-tracking refs. Never delete branches or create unrelated commits.
+- Never push, delete branches, or create unrelated commits automatically.
 - Stop and ask before unsafe or ambiguous operations.
